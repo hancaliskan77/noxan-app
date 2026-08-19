@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>NOXAN</title>
+<meta name="theme-color" content="#ffffff" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="NOXAN" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ HOME SCREEN ============ -->
+  <section class="screen" id="screen-home" data-screen="home">
+    <header class="topbar">
+      <span class="brand">NOXAN</span>
+      <button class="icon-btn" id="btn-menu" aria-label="Menü">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 7H22M4 13H22M4 19H22" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <main class="home-main">
+      <h1 class="question">Ne eksik?</h1>
+      <form id="form-entry" autocomplete="off">
+        <input type="text" id="input-entry" placeholder="örn. gül şurubu" enterkeyhint="done" autocapitalize="sentences" />
+      </form>
+
+      <div class="recent" id="recent-wrap" hidden>
+        <div class="recent-title">Son eklenenler</div>
+        <ul class="recent-list" id="recent-list"></ul>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ SIDE MENU ============ -->
+  <div class="menu-overlay hidden" id="menu-overlay">
+    <nav class="menu-panel" id="menu-panel">
+      <button class="menu-close" id="btn-menu-close" aria-label="Kapat">✕</button>
+      <div class="menu-logo">NOXAN</div>
+      <button class="menu-item" data-goto="lists">
+        <span class="menu-icon">📋</span> Listeler
+      </button>
+      <button class="menu-item" data-goto="suppliers">
+        <span class="menu-icon">🚚</span> Tedarikçiler
+      </button>
+      <button class="menu-item" data-goto="home">
+        <span class="menu-icon">🏠</span> Ana Sayfa
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============ LISTS OVERVIEW ============ -->
+  <section class="screen hidden" id="screen-lists" data-screen="lists">
+    <header class="topbar with-back">
+      <button class="icon-btn" data-back="home" aria-label="Geri">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M14 3L6 11L14 19" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="title">Listeler</span>
+      <span class="spacer"></span>
+    </header>
+    <main class="list-main" id="lists-overview-main"></main>
+  </section>
+
+  <!-- ============ LIST DETAIL ============ -->
+  <section class="screen hidden" id="screen-list-detail" data-screen="list-detail">
+    <header class="topbar with-back">
+      <button class="icon-btn" data-back="lists" aria-label="Geri">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M14 3L6 11L14 19" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="title" id="list-detail-title">Tedarikçi</span>
+      <span class="spacer"></span>
+    </header>
+    <main class="list-detail-main" id="list-detail-main"></main>
+  </section>
+
+  <!-- ============ SUPPLIERS OVERVIEW ============ -->
+  <section class="screen hidden" id="screen-suppliers" data-screen="suppliers">
+    <header class="topbar with-back">
+      <button class="icon-btn" data-back="home" aria-label="Geri">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M14 3L6 11L14 19" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="title">Tedarikçiler</span>
+      <span class="spacer"></span>
+    </header>
+    <main class="list-main" id="suppliers-overview-main"></main>
+    <button class="fab-add" id="btn-add-supplier">+ Yeni Tedarikçi Ekle</button>
+  </section>
+
+  <!-- ============ SUPPLIER DETAIL ============ -->
+  <section class="screen hidden" id="screen-supplier-detail" data-screen="supplier-detail">
+    <header class="topbar with-back">
+      <button class="icon-btn" data-back="suppliers" aria-label="Geri">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M14 3L6 11L14 19" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="title" id="supplier-detail-title">Tedarikçi</span>
+      <button class="icon-btn" id="btn-delete-supplier" aria-label="Sil">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5H17M8 5V3.5C8 3 8.4 2.5 9 2.5H11C11.6 2.5 12 3 12 3.5V5M15 5L14.3 16C14.2 16.8 13.6 17.5 12.7 17.5H7.3C6.4 17.5 5.8 16.8 5.7 16L5 5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+    <main class="supplier-detail-main" id="supplier-detail-main"></main>
+  </section>
+
+  <!-- ============ ASSIGN MODAL ============ -->
+  <div class="modal-overlay hidden" id="modal-assign">
+    <div class="modal-card">
+      <div class="modal-title">Tanımlı tedarikçi bulunamadı</div>
+      <div class="modal-text">"<span id="assign-term"></span>" için henüz bir tedarikçi atanmamış. Hangi tedarikçinin listesine eklensin?</div>
+
+      <div class="assign-supplier-list" id="assign-supplier-list"></div>
+
+      <button class="btn-secondary" id="btn-assign-new-toggle">+ Yeni Tedarikçi Ekle</button>
+
+      <div class="assign-new-form hidden" id="assign-new-form">
+        <input type="text" id="assign-new-name" placeholder="Tedarikçi adı" />
+        <select id="assign-new-day">
+          <option value="">Sipariş günü (opsiyonel)</option>
+          <option>Pazartesi</option><option>Salı</option><option>Çarşamba</option>
+          <option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option>
+        </select>
+        <button class="btn-primary" id="btn-assign-new-save">Ekle ve Ata</button>
+      </div>
+
+      <button class="btn-text" id="btn-assign-cancel">İptal</button>
+    </div>
+  </div>
+
+  <!-- ============ ADD SUPPLIER MODAL ============ -->
+  <div class="modal-overlay hidden" id="modal-add-supplier">
+    <div class="modal-card">
+      <div class="modal-title">Yeni Tedarikçi</div>
+      <input type="text" id="new-supplier-name" placeholder="Tedarikçi adı" />
+      <select id="new-supplier-day">
+        <option value="">Sipariş günü (opsiyonel)</option>
+        <option>Pazartesi</option><option>Salı</option><option>Çarşamba</option>
+        <option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option>
+      </select>
+      <button class="btn-primary" id="btn-save-new-supplier">Kaydet</button>
+      <button class="btn-text" id="btn-cancel-new-supplier">İptal</button>
+    </div>
+  </div>
+
+  <!-- ============ GENERIC CONFIRM MODAL ============ -->
+  <div class="modal-overlay hidden" id="modal-confirm">
+    <div class="modal-card">
+      <div class="modal-title" id="confirm-title">Emin misiniz?</div>
+      <div class="modal-text" id="confirm-text"></div>
+      <button class="btn-primary" id="btn-confirm-ok">Onayla</button>
+      <button class="btn-text" id="btn-confirm-cancel">Vazgeç</button>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast" hidden></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
